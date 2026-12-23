@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ch-cream: #F8F3EA;
+    --ch-surface: #FFFDF9;
+    --ch-lavender: #D9C7F5;
+    --ch-peach: #F5B6A6;
+    --ch-sage: #B9D7C0;
+    --ch-butter: #F2D58A;
+    --ch-rose: #E9A9C0;
+    --ch-ink: #342A26;
+    --ch-ink-soft: #5A4D46;
+    --ch-ink-muted: #82736B;
+    --ch-line: #E6DDD0;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--ch-cream);
+    color: var(--ch-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--ch-cream);
+    background-image: radial-gradient(rgba(90, 77, 70, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ch-ink);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom subtle warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F3ECE0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D7CBB9;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C4B49D;
+  }
+}
+
+@layer components {
+  .ch-card {
+    @apply bg-surface border border-ink-line rounded-3xl shadow-soft transition-all duration-200;
+  }
+
+  .ch-card-hover {
+    @apply ch-card hover:shadow-card hover:border-ink-lineStrong hover:-translate-y-0.5;
+  }
+
+  .ch-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium tracking-tight;
+  }
+
+  .ch-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .ch-divider {
+    @apply border-t border-ink-line/80;
+  }
+
+  .link {
+    @apply inline-flex min-h-[44px] items-center font-semibold text-lavender-deep underline underline-offset-4 hover:text-ink;
+  }
+
+  p .link {
+    @apply min-h-0;
+  }
+
+  .ch-focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-deep focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
